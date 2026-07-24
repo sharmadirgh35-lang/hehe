@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Love ❤️ | A Magical 3D Journey</title>
+  <meta name="description" content="A secret magical romantic love letter dedicated to the most precious person in my life.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Custom Golden Cursor Trail Canvas -->
+  <canvas id="cursor-trail-canvas" class="cursor-trail-canvas"></canvas>
+
+  <!-- Continuous 3D Floating Petals Layer -->
+  <div id="petals-3d-container" class="petals-3d-container"></div>
+
+  <!-- Audio Atmosphere System -->
+  <div class="audio-control-fixed" id="audio-control-container">
+    <button id="audio-toggle-btn" class="audio-btn" aria-label="Toggle Ambient Piano Music" title="Play Ambient Piano">
+      <span class="music-icon">🎵</span>
+      <span class="audio-text">Ambient Piano</span>
+      <div class="sound-waves" id="sound-waves">
+        <span></span><span></span><span></span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Ambient Floating Background Particles -->
+  <div id="ambient-particle-container" class="ambient-particles"></div>
+
+  <!-- Screen 1: The Lock Screen -->
+  <section id="lock-screen" class="lock-screen-container">
+    <div class="floral-blur-bg"></div>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    
+    <div class="lock-card glass-panel tilt-card" data-tilt>
+      <div class="card-shine"></div>
+      <div class="lock-header">
+        <p class="subtitle-romantic">A little piece of my heart is waiting for you...</p>
+      </div>
+
+      <!-- Golden Padlock & Heart Locket SVG Container -->
+      <div class="locket-wrapper" id="locket-wrapper">
+        <svg class="golden-padlock-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF3B0"/>
+              <stop offset="30%" stop-color="#E5C158"/>
+              <stop offset="70%" stop-color="#B8860B"/>
+              <stop offset="100%" stop-color="#E5C158"/>
+            </linearGradient>
+            <linearGradient id="rose-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDF2F0"/>
+              <stop offset="50%" stop-color="#E8C5C8"/>
+              <stop offset="100%" stop-color="#B76E79"/>
+            </linearGradient>
+            <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+            <radialGradient id="heart-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#E5C158" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Golden Shackle (Lock Arch) -->
+          <g id="padlock-shackle-group" class="shackle-group">
+            <path class="shackle-path" d="M 65 110 V 65 C 65 35, 135 35, 135 65 V 110" 
+                  fill="none" stroke="url(#gold-grad)" stroke-width="16" stroke-linecap="round"/>
+          </g>
+
+          <!-- Left Heart Half -->
+          <path id="locket-left" class="locket-half left-half" 
+                d="M 100 215 C 40 170, 20 120, 50 85 C 75 55, 100 80, 100 100 Z" 
+                fill="url(#rose-gold-grad)" stroke="url(#gold-grad)" stroke-width="3"/>
+
+          <!-- Right Heart Half -->
+          <path id="locket-right" class="locket-half right-half" 
+                d="M 100 215 C 160 170, 180 120, 150 85 C 125 55, 100 80, 100 100 Z" 
+                fill="url(#rose-gold-grad)" stroke="url(#gold-grad)" stroke-width="3"/>
+
+          <!-- Center Keyhole Plate -->
+          <circle cx="100" cy="135" r="22" fill="url(#gold-grad)" filter="url(#gold-glow)"/>
+          <path id="keyhole-shape" d="M 100 123 A 6 6 0 1 0 100 135 L 96 147 H 104 L 100 135 Z" fill="#2A1B22"/>
+          <circle id="unlock-sparkle" cx="100" cy="135" r="32" fill="url(#heart-glow)" opacity="0"/>
+        </svg>
+      </div>
+
+      <!-- Password Input Form -->
+      <form id="lock-form" class="lock-form" onsubmit="return false;">
+        <div class="input-group">
+          <input type="password" id="secret-code-input" class="romantic-input" placeholder="Enter the secret code ❤️" autocomplete="off" maxlength="10">
+          <button type="submit" id="unlock-btn" class="gold-btn">
+            <span>Unlock My Heart</span>
+            <span class="btn-heart">❤️</span>
+          </button>
+        </div>
+        <p id="lock-error-msg" class="lock-error-msg"></p>
+      </form>
+
+      <p class="hint-text">Hint: Our special date ❤️</p>
+    </div>
+  </section>
+
+  <!-- Flash Transition Overlay -->
+  <div id="flash-overlay" class="flash-overlay"></div>
+
+  <!-- Screen 2: Canvas Flower Bloom Animation -->
+  <canvas id="flower-canvas" class="flower-canvas-overlay"></canvas>
+
+  <!-- Screen 3: Welcome Message Screen -->
+  <section id="welcome-screen" class="welcome-screen-container hidden">
+    <div class="welcome-backdrop"></div>
+    <div class="welcome-card glass-panel-deep tilt-card" data-tilt>
+      <div class="card-shine"></div>
+      <div id="welcome-text-container" class="welcome-text-container">
+        <h2 class="welcome-line line-1" style="--line-idx: 1;">Myyyy Loveeeeeeeee ❤️</h2>
+        <p class="welcome-line line-2" style="--line-idx: 2;">iii loveee uuu moreeee thannn wordss couldd everrrr explainnn</p>
+        <p class="welcome-line line-3" style="--line-idx: 3;">iii knowwww ii habeee made mistakessss andd iii amm trulyyy sorriiii forrr theee momentsss ihvee hurttt uuu</p>
+        <p class="welcome-line line-4" style="--line-idx: 4;">uuu meannnn moreee to mee thannn anythinggg elseee andddd everyyyy dayyy iii wanttt tooo becomeee aaa betterrr personnn forr usssss</p>
+        <p class="welcome-line line-5" style="--line-idx: 5;">thankkkk uu forrr beingggg theeee mosttt beautifullll partttt offff myyy lifeee ❤️</p>
+      </div>
+      <button id="skip-welcome-btn" class="gold-text-btn">Enter Our Sanctuary ↓</button>
+    </div>
+  </section>
+
+  <!-- Screen 4: Main Romantic Website -->
+  <div id="main-website" class="main-website-container hidden">
+
+    <!-- Fixed Header Navigation -->
+    <header class="navbar-container">
+      <div class="nav-content">
+        <a href="#hero" class="nav-logo">
+          <span class="logo-heart">❤️</span>
+          <span class="logo-text">Our Love Story</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#story" class="nav-link">Our Story</a>
+          <a href="#reasons" class="nav-link">Why I Love You</a>
+          <a href="#letter" class="nav-link">My Letter</a>
+          <a href="#future" class="nav-link">Our Future</a>
+          <a href="#promise" class="nav-link highlight">My Promise</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+
+      <!-- Hero Section -->
+      <section id="hero" class="hero-section">
+        <div class="hero-content float-3d-wrapper">
+          <span class="hero-tag">A Forever Sanctuary</span>
+          <h1 class="hero-title">Every Love Story is Beautiful,<br><span class="gold-italic">But Ours is My Favorite</span></h1>
+          <p class="hero-subtitle">Dedicated with all my love to the girl who changed my world forever.</p>
+          <div class="hero-cta-group">
+            <a href="#story" class="hero-primary-btn">Begin Our Journey ❤️</a>
+            <a href="#letter" class="hero-secondary-btn">Read My Letter 💌</a>
+          </div>
+        </div>
+        <div class="hero-scroll-indicator">
+          <span>Scroll to explore</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </section>
+
+      <!-- Section 1: Our Story Timeline -->
+      <section id="story" class="section-container story-section scroll-reveal">
+        <div class="section-header">
+          <span class="section-badge">❤️ Memory Lane</span>
+          <h2 class="section-title">Our Magical Story</h2>
+          <p class="section-description">A 3D interactive timeline of the moments that shaped our journey together.</p>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item left scroll-reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-panel tilt-card" data-tilt>
+              <div class="card-shine"></div>
+              <span class="timeline-date">The Beginning</span>
+              <h3 class="timeline-title">The Day We Met</h3>
+              <p class="timeline-text">theee universeee alignedd thee momenttt ourrr paths crossedd i didntt knoww uu had becomee the mostt beautifull part off my lifee</p>
+              <button class="memory-btn" onclick="openMemoryModal('met')">Relive Memory ✨</button>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item right scroll-reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-panel tilt-card" data-tilt>
+              <div class="card-shine"></div>
+              <span class="timeline-date">My Heart's Prayer</span>
+              <h3 class="timeline-title">The day i fell in love with u</h3>
+              <p class="timeline-text">froom thee dayy ii fall inn loveee withh uu ii prayedd forr uu too be minee foreverrrr hehehehe</p>
+              <button class="memory-btn" onclick="openMemoryModal('fellinlove')">Relive Memory ✨</button>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item left scroll-reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-panel tilt-card" data-tilt>
+              <div class="card-shine"></div>
+              <span class="timeline-date">Our Favorite Song</span>
+              <h3 class="timeline-title">Our First Laughter Together</h3>
+              <p class="timeline-text">Thee sounddd offf urr genuinee laughterrr instantlyyy becamee myyy favoritee songgg innn thee worlddd Ittt littt upp everythinggg insideee meeee</p>
+              <button class="memory-btn" onclick="openMemoryModal('laughter')">Relive Memory ✨</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: The Things I Love About You (3D Flip & Parallax Cards) -->
+      <section id="reasons" class="section-container reasons-section scroll-reveal">
+        <div class="section-header">
+          <span class="section-badge">🌸 From My Heart</span>
+          <h2 class="section-title">The Things I Love About You</h2>
+          <p class="section-description">Hover or tap on each 3D card to discover why you are so deeply special to me.</p>
+        </div>
+
+        <div class="reasons-grid">
+
+          <!-- Card 1 -->
+          <div class="flip-card tilt-card" data-tilt>
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-panel">
+                <div class="card-shine"></div>
+                <div class="reason-icon">✨</div>
+                <h3>Your Gentle Smile</h3>
+                <p class="tap-hint">Tap / Hover to flip 3D card</p>
+              </div>
+              <div class="flip-card-back glass-panel">
+                <div class="card-shine"></div>
+                <h3>Your Gentle Smile</h3>
+                <p>Your smile instantly cures my worst days. It radiates genuine warmth and brings total peace to my soul.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card tilt-card" data-tilt>
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-panel">
+                <div class="card-shine"></div>
+                <div class="reason-icon">💖</div>
+                <h3>Your Kind & Loving Heart</h3>
+                <p class="tap-hint">Tap / Hover to flip 3D card</p>
+              </div>
+              <div class="flip-card-back glass-panel">
+                <div class="card-shine"></div>
+                <h3>Your Kind & Loving Heart</h3>
+                <p>You care so deeply about the people you love. Your empathy and tenderness inspire me to be a kinder human being.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card tilt-card" data-tilt>
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-panel">
+                <div class="card-shine"></div>
+                <div class="reason-icon">🕊️</div>
+                <h3>Your Unending Patience</h3>
+                <p class="tap-hint">Tap / Hover to flip 3D card</p>
+              </div>
+              <div class="flip-card-back glass-panel">
+                <div class="card-shine"></div>
+                <h3>Your Unending Patience</h3>
+                <p>Even when I am flawed, you listen and show grace. You give me space to grow and love me through it all.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flip-card tilt-card" data-tilt>
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-panel">
+                <div class="card-shine"></div>
+                <div class="reason-icon">🌹</div>
+                <h3>Your Beautiful Spirit</h3>
+                <p class="tap-hint">Tap / Hover to flip 3D card</p>
+              </div>
+              <div class="flip-card-back glass-panel">
+                <div class="card-shine"></div>
+                <h3>Your Beautiful Spirit</h3>
+                <p>You carry yourself with elegance, strength, and authenticity. You are effortlessly breathtaking inside and out.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="flip-card tilt-card" data-tilt>
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-panel">
+                <div class="card-shine"></div>
+                <div class="reason-icon">🤗</div>
+                <h3>The Comfort of Your Hugs</h3>
+                <p class="tap-hint">Tap / Hover to flip 3D card</p>
+              </div>
+              <div class="flip-card-back glass-panel">
+                <div class="card-shine"></div>
+                <h3>The Comfort of Your Hugs</h3>
+                <p>Holding you in my arms feels like arriving home after a long journey. In your embrace, I am completely safe.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="flip-card tilt-card" data-tilt>
+            <div class="flip-card-inner">
+              <div class="flip-card-front glass-panel">
+                <div class="card-shine"></div>
+                <div class="reason-icon">🌟</div>
+                <h3>How You Believe In Us</h3>
+                <p class="tap-hint">Tap / Hover to flip 3D card</p>
+              </div>
+              <div class="flip-card-back glass-panel">
+                <div class="card-shine"></div>
+                <h3>How You Believe In Us</h3>
+                <p>Your faith in our bond gives me strength. I promise to cherish, protect, and honor our love every single day.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 3: My Letter to You -->
+      <section id="letter" class="section-container letter-section scroll-reveal">
+        <div class="section-header">
+          <span class="section-badge">💌 Sealed With Love</span>
+          <h2 class="section-title">My Letter to You</h2>
+          <p class="section-description">A handwritten confession resting in a 3D glass parchment card.</p>
+        </div>
+
+        <div class="letter-wrapper">
+          <div class="letter-paper glass-panel-parchment tilt-card" data-tilt>
+            <div class="card-shine"></div>
+            <div class="wax-seal-badge">
+              <span class="seal-heart">❤️</span>
+            </div>
+            <div class="letter-header">
+              <span class="letter-date" id="current-letter-date">For My Precious Girl</span>
+            </div>
+
+            <div class="letter-body handwritten-font">
+              <p class="letter-salutation">My Dearest Love,</p>
+              
+              <p>I am writing this to you because sometimes words spoken out loud can fall short of explaining just how deeply I feel for you. You are the light that brightens my darkest days and the warmth that makes life beautiful.</p>
+              
+              <p>I know I am not perfect. I know I have made mistakes and said or done things that hurt your tender heart. For every moment I caused you pain, stress, or doubt, I am deeply, truly sorry from the bottom of my soul.</p>
+              
+              <p>My intention has only ever been to love you, protect you, and cherish you. But I am still learning how to be the partner you deserve—someone who listens attentively, loves patiently, and handles your heart with delicate care.</p>
+
+              <p>Thank you for your kindness, your grace, and for continuing to love me even when I fall short. You are my dream come true, my best friend, and my safe space. I promise to spend every day striving to be better for you and for us.</p>
+
+              <p class="letter-closing">Forever yours,<br><span class="signature-name">Your Loving Boyfriend ❤️</span></p>
+            </div>
+
+            <div class="letter-actions">
+              <button id="add-note-btn" class="gold-btn-outline" onclick="togglePersonalNoteEditor()">✍️ Add a Personal Response / Note</button>
+            </div>
+
+            <!-- Optional Personal Response Drawer -->
+            <div id="personal-note-drawer" class="personal-note-drawer hidden">
+              <h4>Write Your Response or Notes ❤️</h4>
+              <textarea id="personal-note-input" class="romantic-textarea" placeholder="Write a note to be saved here forever..."></textarea>
+              <div class="note-btn-row">
+                <button class="gold-btn" onclick="savePersonalNote()">Save Note ❤️</button>
+                <span id="note-saved-msg" class="saved-msg hidden">Saved to our secret sanctuary! ✨</span>
+              </div>
+              <div id="saved-notes-container" class="saved-notes-container"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Our Future -->
+      <section id="future" class="section-container future-section scroll-reveal">
+        <div class="section-header">
+          <span class="section-badge">✨ Tomorrow & Beyond</span>
+          <h2 class="section-title">Our Shared Dreams</h2>
+          <p class="section-description">A 3D collection of promises and adventures waiting for us in the future.</p>
+        </div>
+
+        <div class="future-grid">
+          <!-- Future Card 1 -->
+          <div class="future-card glass-panel tilt-card" data-tilt onclick="toggleDreamCheck(this)">
+            <div class="card-shine"></div>
+            <div class="dream-badge">Dream #1</div>
+            <h3>Explore Golden Beaches Hand-in-Hand</h3>
+            <p>Walking along the ocean shoreline, watching the sun dip into the horizon together.</p>
+            <div class="dream-status">
+              <span class="heart-checkbox">♡</span>
+              <span class="status-label">Click to mark as our promise</span>
+            </div>
+          </div>
+
+          <!-- Future Card 2 -->
+          <div class="future-card glass-panel tilt-card" data-tilt onclick="toggleDreamCheck(this)">
+            <div class="card-shine"></div>
+            <div class="dream-badge">Dream #2</div>
+            <h3>Build Our Cozy Sanctuary</h3>
+            <p>Creating a peaceful home filled with plants, soft warm lighting, laughter, and warm tea.</p>
+            <div class="dream-status">
+              <span class="heart-checkbox">♡</span>
+              <span class="status-label">Click to mark as our promise</span>
+            </div>
+          </div>
+
+          <!-- Future Card 3 -->
+          <div class="future-card glass-panel tilt-card" data-tilt onclick="toggleDreamCheck(this)">
+            <div class="card-shine"></div>
+            <div class="dream-badge">Dream #3</div>
+            <h3>Midnight Stargazing & Late Talks</h3>
+            <p>Wrapping up in a warm blanket under a sky full of stars, sharing our deepest thoughts.</p>
+            <div class="dream-status">
+              <span class="heart-checkbox">♡</span>
+              <span class="status-label">Click to mark as our promise</span>
+            </div>
+          </div>
+
+          <!-- Future Card 4 -->
+          <div class="future-card glass-panel tilt-card" data-tilt onclick="toggleDreamCheck(this)">
+            <div class="card-shine"></div>
+            <div class="dream-badge">Dream #4</div>
+            <h3>Growing Old Together Hand in Hand</h3>
+            <p>Through every season of life, standing by your side and loving you more with every passing year.</p>
+            <div class="dream-status">
+              <span class="heart-checkbox">♡</span>
+              <span class="status-label">Click to mark as our promise</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Final Promise -->
+      <section id="promise" class="section-container promise-section scroll-reveal">
+        <div class="promise-card glass-panel-gold tilt-card" data-tilt>
+          <div class="card-shine"></div>
+          <div class="glowing-heart-center" onclick="triggerHeartBurst(event)">
+            <svg viewBox="0 0 100 100" class="heart-pulse-svg">
+              <path d="M 50 85 C 20 55, 5 35, 20 18 C 32 5, 45 15, 50 25 C 55 15, 68 5, 80 18 C 95 35, 80 55, 50 85 Z" fill="url(#gold-grad)"/>
+            </svg>
+            <span class="tap-glow-text">Tap the 3D Heart</span>
+          </div>
+
+          <h2 class="promise-title">My Eternal Promise</h2>
+          
+          <div class="promise-quote-box">
+            <p class="promise-line">"No matter how many mistakes I make, I'll never stop choosing you, appreciating you, and trying to be better."</p>
+            <p class="promise-line">"Thank you for giving me your love."</p>
+            <p class="promise-line bold-gold">"I love you—today, tomorrow, and always. ❤️"</p>
+          </div>
+
+          <button class="gold-btn-large" onclick="triggerHeartBurst(event)">
+            <span>Send You All My Love</span>
+            <span class="btn-heart">💖</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-container">
+      <div class="footer-content">
+        <p>Crafted with endless love & 3D cinematic magic ❤️</p>
+        <p class="footer-sub">For the one who holds my heart forever.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Memory Modal -->
+  <div id="memory-modal" class="modal-overlay hidden" onclick="closeMemoryModal(event)">
+    <div class="modal-card glass-panel-deep tilt-card" data-tilt onclick="event.stopPropagation()">
+      <div class="card-shine"></div>
+      <button class="modal-close-btn" onclick="closeMemoryModal()">×</button>
+      <div id="modal-content-area"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
